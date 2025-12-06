@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+  <title>तुझ्यासाठी ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+   <link rel="manifest" href="manifest.json">
+   <meta name="theme-color" content="#d63384">
+   <link rel="icon" href="logo.jpg" type="image/x-icon">
+  <link rel="apple-touch-icon" href="logo.jpg">
+  <div class="heart-rain" id="heartContainer"></div>
+  <header>
+    <h1>तुझ्यासाठी ❤️</h1>
+    <p>हे फक्त तुझ्यासाठी 💌</p>
+  </header>
+  <section class="reasons">
+    <h2>तू special आहेस कारण...</h2>
+    <div class="reason">💫 तुझं हसणं, दिवस सुंदर करतं</div>
+    <div class="reason">💖 तुझी simplicity मनाला भावते</div>
+    <div class="reason">🌸 तुझं बोलणे  सगळं वेगळंच बनवतं</div>
+    <div class="reason">🎶 तुझी आठवण... गाणं बनते</div>
+    <div class="reason">✨ तू आहेस म्हणून माझं जग सुंदर आहे</div>
+  </section>
+  <section class="gift-box">
+    <h2>Click करून Gift उघड ❤️</h2>
+    <button onclick="showGift()">🎁 Click कर आणि Gift घे </button>
+    <div class="gift-content" id="giftBox">
+      <p>हे तुला एक छोटं गिफ्ट 💝</p>
+      <img src="teddy.jpg" alt="Gift" />
+    </div>
+  </section>
+  <section class="secret-message">
+    <button onclick="showMessage()">Click करून वाच ❤️</button>
+    <div class="hidden-text" id="secretText">
+      तू हे वाचत असशील तर...  
+      <br><strong>एक गोष्ट मान्य कर – तुझ्यावर जीवापाड प्रेम करतो 💖</strong>
+    </div>
+  </section>
+  <section class="name-reveal">
+    <h2>तुझं नाव टाक ⬇️</h2>
+    <input type="text" id="herName" placeholder="तुझं नाव टाक..." />
+    <button onclick="revealLove()">जादू बघ  💖</button>
+    <div class="reveal-result" id="loveResult"></div>
+  </section>
+  <footer>
+    Satyavan.....💕
+  </footer>
+  <script>
+    function showMessage() {
+      document.getElementById("secretText").style.display = "block";
+    }
+
+    function showGift() {
+      document.getElementById("giftBox").style.display = "block";
+    }
+
+    function revealLove() {
+      const name = document.getElementById("herName").value.trim();
+      const result = document.getElementById("loveResult");
+
+      if (name) {
+        result.style.display = "block";
+        result.innerHTML = `<span>${name}</span>… तुझं नाव घेतलं की smile आपोआप येते! 😊❤️`;
+      } else {
+        result.style.display = "block";
+        result.innerHTML = `तुझं नाव टाक  😅`;
+      }
+    }
+    const heartContainer = document.getElementById("heartContainer");
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      heart.style.fontSize = (Math.random() * 10 + 15) + "px";
+      heartContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 200);
+    
+  let deferredPrompt;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    const installButton = document.createElement("button");
+    installButton.innerText = "Install App";});
+  </script>
+
+</body>
+</html>

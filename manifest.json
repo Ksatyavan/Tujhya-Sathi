@@ -1,0 +1,21 @@
+{
+  "name": "TujhyaSathi Special ❤️",
+  "short_name": "TujhyaSathi Special ❤️",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbc2eb",
+  "theme_color": "#d63384",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "teddy.jpg",
+      "sizes": "192x192",
+      "type": "image/jpg"
+    },
+    {
+      "src": "teddy.jpg",
+      "sizes": "512x512",
+      "type": "image/jpg"
+    }
+  ]
+}
